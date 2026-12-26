@@ -195,10 +195,15 @@ case "$TARGET" in
     fi
     ;;
   wasm64)
+    case "$host" in
+      *-linux-gnu*) ;;
+      *)
     if test -z "$WASM64_MEMORY64"; then
       WASM64_MEMORY64=1
     fi
     CFLAGS="$CFLAGS -sMEMORY64=$WASM64_MEMORY64"
+    ;;
+    esac
     ;;
   LOONGARCH64)
     CFLAGS="$CFLAGS -mcmodel=medium"

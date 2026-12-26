@@ -25,6 +25,10 @@
    DEALINGS IN THE SOFTWARE.
    ----------------------------------------------------------------------- */
 
+#ifndef __EMSCRIPTEN__
+#include "ffi_linux.c"
+#else
+
 #include <ffi.h>
 #include <ffi_common.h>
 
@@ -859,3 +863,5 @@ ffi_status ffi_prep_closure_loc(ffi_closure *closure, ffi_cif *cif,
   return ffi_prep_closure_loc_js(closure, cif, (void *)fun, user_data,
                                      codeloc);
 }
+
+#endif /* __EMSCRIPTEN__ */
