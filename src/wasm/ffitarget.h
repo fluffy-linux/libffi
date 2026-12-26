@@ -34,6 +34,7 @@
 
 /* ---- Generic type definitions ----------------------------------------- */
 
+#ifndef LIBFFI_ASM
 typedef unsigned long ffi_arg;
 typedef signed long ffi_sarg;
 
@@ -68,6 +69,7 @@ typedef enum ffi_abi {
 #error "Unknown pointer size"
 #endif
 } ffi_abi;
+#endif
 
 #define FFI_CLOSURES 1
 // #define FFI_GO_CLOSURES 0

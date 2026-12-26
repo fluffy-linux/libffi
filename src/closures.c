@@ -31,7 +31,7 @@
 #define _GNU_SOURCE 1
 #endif
 
-#ifndef __EMSCRIPTEN__
+#ifndef __wasm__ /* there in src/wasm */
 
 #include <fficonfig.h>
 #include <ffi.h>
